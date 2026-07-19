@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class HealthResponse {
+public class HealthStatusResponse {
 
     private final String status;
 }
