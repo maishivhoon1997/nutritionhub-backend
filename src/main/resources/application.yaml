@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: nutritionhub
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/nutritionhub
+    username: root
+    password: admin
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
