@@ -19,5 +19,7 @@ public class HealthController {
                 .data(new HealthStatusResponse("UP"))
                 .timestamp(Instant.now())
                 .build();
+
+
     }
 }
