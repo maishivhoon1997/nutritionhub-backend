@@ -2,23 +2,30 @@ package com.nutritionhub.common.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
 
 @Getter
 @MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
+    @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    /*
     protected void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
@@ -26,5 +33,7 @@ public abstract class BaseEntity {
     protected void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+     */
 
 }

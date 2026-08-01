@@ -10,7 +10,15 @@ spring:
     username: root
     password: admin
 
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
     show-sql: true
+
+logging:
+  level:
+    org.flywaydb: DEBUG

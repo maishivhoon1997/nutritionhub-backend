@@ -7,7 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
-import org.springframework.data.jpa.repository.JpaRepository;
+
 
 @Entity
 @Table(name="role", uniqueConstraints = {
