@@ -1,6 +1,6 @@
 package com.nutritionhub.user.mapper;
 
-import com.nutritionhub.user.dto.CreateRoleResponse;
+import com.nutritionhub.user.dto.RoleResponse;
 import com.nutritionhub.user.entity.Role;
 
 import java.util.Objects;
@@ -11,10 +11,10 @@ public final class RoleMapper {
         // Utility class
     }
 
-    public static CreateRoleResponse toResponse(Role role) {
+    public static RoleResponse toResponse(Role role) {
 
         Objects.requireNonNull(role, "Role cannot be null");
-        return new CreateRoleResponse(role.getId(),
+        return new RoleResponse(role.getId(),
                 role.getCode(),
                 role.getDisplayName(),
                 role.getDescription(),

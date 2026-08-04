@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class CreateRoleResponse {
+public class RoleResponse {
 
     private final Long id;
 
