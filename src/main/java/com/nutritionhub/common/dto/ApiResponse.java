@@ -69,6 +69,10 @@ public class ApiResponse<T>
         }
 
         public ApiResponse<T> build() {
+
+            if(this.timestamp == null){
+                this.timestamp = Instant.now();
+            }
             return new ApiResponse<>(this);
         }
     }

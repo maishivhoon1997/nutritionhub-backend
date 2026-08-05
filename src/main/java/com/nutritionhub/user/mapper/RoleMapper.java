@@ -11,7 +11,7 @@ public final class RoleMapper {
         // Utility class
     }
 
-    public static RoleResponse toResponse(Role role) {
+    public static RoleResponse toRoleResponse(Role role) {
 
         Objects.requireNonNull(role, "Role cannot be null");
         return new RoleResponse(role.getId(),

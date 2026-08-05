@@ -30,7 +30,7 @@ public class RoleController {
                 request.getDisplayName(),
                 request.getDescription());
 
-                RoleResponse response = RoleMapper.toResponse(role);
+                RoleResponse response = RoleMapper.toRoleResponse(role);
 
                 return ResponseEntity.status(HttpStatus.CREATED).body(
                         ApiResponse.<RoleResponse>builder()
@@ -42,10 +42,28 @@ public class RoleController {
                 );
    }
 
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<RoleResponse>>> {
+   @GetMapping
+   public ResponseEntity<ApiResponse<List<RoleResponse>>> getActiveRoles() {
 
+        List<RoleResponse> roles = roleService.getActiveRoles();
+        return ResponseEntity.ok(
+                ApiResponse.<List<RoleResponse>>builder().success(true)
+                        .message("Active roles fetched successfully.")
+                        .data(roles)
+                        .build()
+        );
+    }
 
+    @GetMapping("/admin")
+    public ResponseEntity<ApiResponse<List<RoleResponse>>> getAllRoles() {
+
+        List<RoleResponse> roles = roleService.getAllRoles();
+        return ResponseEntity.ok(
+                ApiResponse.<List<RoleResponse>>builder().success(true)
+                        .message("All roles fetched successfully")
+                        .data(roles)
+                        .build()
+        );
 
     }
 
